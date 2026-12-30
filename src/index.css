@@ -1,0 +1,167 @@
+/* Fallback langsung untuk New Title dari CDN Fontshare/Framer */
+@font-face {
+  font-family: "New Title";
+  src: url("https://framerusercontent.com/third-party-assets/fontshare/wf/RUPLN7ETJ6MND2KR3BO5MQQ5XG47FRAO/ZV6CZUVQRWZR5TH7RGIADBYXIAGPJEKL/NCFOWRF5DO2XK4WGL3JGFVC4VVD2GXLY.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 700;
+}
+
+:root {
+  --ink: #030f2e;
+  --surface: #ffffff;
+  --surface-soft: #f5f6f8;
+  --blue: #529dff;
+  --orange: #ff742e;
+  --yellow: #f8f47c;
+  --pink: #e5a0fa;
+  --mint: #53c690;
+  --purple: #b196ff;
+  --coral: #ff7373;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #ffffff;
+  color: #030f2e;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+html.dark body {
+  background-color: #02091d;
+  color: #f8fafc;
+}
+
+/* Hero Dreamy Sky Mesh ala Lofty Lab */
+.lofty-hero-bg {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(ellipse 65% 42% at 50% -4%, #3c8eff 0%, rgba(82, 157, 255, 0.72) 40%, rgba(82, 157, 255, 0) 78%),
+    radial-gradient(circle at 12% 30%, rgba(255, 224, 150, 0.58) 0%, rgba(255, 224, 150, 0) 48%),
+    radial-gradient(circle at 86% 24%, rgba(229, 160, 250, 0.52) 0%, rgba(229, 160, 250, 0) 46%),
+    radial-gradient(circle at 52% 48%, rgba(255, 200, 175, 0.35) 0%, rgba(255, 255, 255, 0) 56%),
+    linear-gradient(180deg, #5ea5ff 0%, #c8e0ff 28%, #f8f5ff 64%, #ffffff 100%);
+}
+
+html.dark .lofty-hero-bg {
+  background-color: #02091d;
+  background-image:
+    radial-gradient(ellipse 65% 42% at 50% -4%, rgba(82, 157, 255, 0.45) 0%, rgba(82, 157, 255, 0) 75%),
+    radial-gradient(circle at 12% 30%, rgba(255, 116, 46, 0.16) 0%, transparent 48%),
+    radial-gradient(circle at 86% 24%, rgba(229, 160, 250, 0.18) 0%, transparent 46%),
+    linear-gradient(180deg, #0b1b44 0%, #050f29 55%, #02091d 100%);
+}
+
+/* Tipografi Display Ultra-Condensed ala New Title */
+.hero-wordmark {
+  font-family: "New Title", "Inter", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+}
+
+/* Floating Pill Navbar */
+.lofty-nav-pill {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(3, 15, 46, 0.08);
+  box-shadow: 0 12px 32px -12px rgba(3, 15, 46, 0.14), 0 2px 6px rgba(3, 15, 46, 0.04);
+}
+
+html.dark .lofty-nav-pill {
+  background: rgba(11, 23, 52, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Tombol Navigasi Squircle ala Lofty Lab */
+.nav-squircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 11px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  border: 1.5px solid;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+@media (min-width: 1024px) {
+  .nav-squircle {
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 13px;
+    font-size: 13px;
+  }
+}
+
+.nav-squircle:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px -4px rgba(3, 15, 46, 0.16);
+}
+
+/* Tombol Pill Playful dengan Border Tegas */
+.lofty-cta-primary {
+  border: 1.5px solid #030f2e;
+  box-shadow: 0 4px 0 #030f2e;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease, background-color 0.2s ease;
+}
+
+.lofty-cta-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 0 #030f2e;
+}
+
+.lofty-cta-primary:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 #030f2e;
+}
+
+html.dark .lofty-cta-primary {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.55);
+}
+
+html.dark .lofty-cta-primary:hover {
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.55);
+}
+
+/* Soft Bordered Editorial Card */
+.lofty-card {
+  background: #ffffff;
+  border: 1.5px solid rgba(3, 15, 46, 0.1);
+  box-shadow: 0 10px 28px -14px rgba(3, 15, 46, 0.12);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+html.dark .lofty-card {
+  background: #0c1938;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.55);
+}
+
+/* Sembunyikan track scrollbar di semua elemen (halaman & modal) agar tampilan bersih, tetap bisa scroll */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
