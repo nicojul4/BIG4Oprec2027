@@ -47,7 +47,7 @@ function CloudNavButton({ label, fill, textColor = "#030f2e", href, onClick }) {
   );
 }
 
-export default function Footer({ onSelectEventAndScroll, onOpenAdmin }) {
+export default function Footer({ onSelectEventAndScroll }) {
   const footerRef = useRef(null);
 
   useEffect(() => {
@@ -144,14 +144,6 @@ export default function Footer({ onSelectEventAndScroll, onOpenAdmin }) {
                   <i className="fa-brands fa-instagram text-sm" />
                 </a>
               ))}
-              <button
-                type="button"
-                onClick={onOpenAdmin}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-lofty-yellow text-lofty-yellow text-xs font-bold hover:bg-lofty-yellow hover:text-navy transition-colors cursor-pointer"
-              >
-                <span>Admin</span>
-                <i className="fa-solid fa-sliders text-xs" />
-              </button>
             </div>
           </div>
 

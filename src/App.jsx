@@ -196,10 +196,7 @@ export default function App() {
         <ContactSection onNotify={showToast} />
       </main>
 
-      <Footer
-        onSelectEventAndScroll={selectEventAndScroll}
-        onOpenAdmin={() => setAdminOpen(true)}
-      />
+      <Footer onSelectEventAndScroll={selectEventAndScroll} />
 
       <GFormModal
         event={modalEvent}
