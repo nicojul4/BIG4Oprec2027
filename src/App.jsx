@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { BIG4_EVENTS_DATA } from './data/events'
 import {
   fetchPrathenticQuotas,
@@ -15,7 +15,8 @@ import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
 import { GFormModal, AdminGuideModal, Toast } from './components/Modals'
 
-const POLL_INTERVAL_MS = 30000
+const POLL_INTERVAL_MS = 15000
+const MIN_SYNC_GAP_MS = 2000
 
 function normalizeDivisionKey(name) {
   return String(name || '')
@@ -84,8 +85,10 @@ export default function App() {
     setTimeout(() => setToastMsg(''), 3500)
   }, [])
 
+  const lastSyncRef = useRef(0)
+
   const syncPrathentic = useCallback(
-    async ({ silent = false } = {}) => {
+    async ({ silent = false, force = false } = {}) => {
       if (!isPrathenticApiConfigured()) {
         setPrathenticSync({
           status: 'unconfigured',
@@ -94,6 +97,12 @@ export default function App() {
         })
         return
       }
+
+      const now = Date.now()
+      if (!force && now - lastSyncRef.current < MIN_SYNC_GAP_MS) {
+        return
+      }
+      lastSyncRef.current = now
 
       if (!silent) {
         setPrathenticSync((prev) => ({ ...prev, status: 'loading', error: null }))
@@ -131,11 +140,32 @@ export default function App() {
 
   useEffect(() => {
     if (!isPrathenticApiConfigured()) return
-    syncPrathentic({ silent: true })
+
+    // 1. Ambil data terbaru segera saat halaman pertama kali dibuka
+    syncPrathentic({ silent: true, force: true })
+
+    // 2. Polling hemat kuota tiap 15 detik hanya saat tab sedang aktif/terlihat
     const timer = setInterval(() => {
-      syncPrathentic({ silent: true })
+      if (document.visibilityState === 'visible') {
+        syncPrathentic({ silent: true })
+      }
     }, POLL_INTERVAL_MS)
-    return () => clearInterval(timer)
+
+    // 3. Refresh instan begitu pengunjung kembali ke tab ini (misal setelah submit Google Form)
+    const handleReturnToTab = () => {
+      if (document.visibilityState === 'visible') {
+        syncPrathentic({ silent: true })
+      }
+    }
+
+    document.addEventListener('visibilitychange', handleReturnToTab)
+    window.addEventListener('focus', handleReturnToTab)
+
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange', handleReturnToTab)
+      window.removeEventListener('focus', handleReturnToTab)
+    }
   }, [syncPrathentic])
 
   const openGForm = useCallback((eventId, divisionName = null) => {
@@ -194,7 +224,9 @@ export default function App() {
           onSelectEvent={setActiveEventId}
           onOpenGForm={openGForm}
           prathenticSync={prathenticSync}
-          onRefreshPrathentic={() => syncPrathentic({ silent: false })}
+          onRefreshPrathentic={() =>
+            syncPrathentic({ silent: false, force: true })
+          }
         />
 
         <TimelineSection />
@@ -218,7 +250,9 @@ export default function App() {
         isOpen={adminOpen}
         onClose={() => setAdminOpen(false)}
         prathenticSync={prathenticSync}
-        onRefreshPrathentic={() => syncPrathentic({ silent: false })}
+        onRefreshPrathentic={() =>
+          syncPrathentic({ silent: false, force: true })
+        }
       />
 
       <DevNoticeModal
