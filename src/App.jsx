@@ -17,16 +17,24 @@ import { GFormModal, AdminGuideModal, Toast } from './components/Modals'
 
 const POLL_INTERVAL_MS = 30000
 
+function normalizeDivisionKey(name) {
+  return String(name || '')
+    .toLowerCase()
+    .replace(/^divisi\s+/, '')
+    .replace(/\btalenthic\b/g, 'telenthic')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 function applyPrathenticLiveQuotas(baseEvents, liveDivisions) {
   return baseEvents.map((ev) => {
     if (ev.id !== 'prathentic') return ev
     return {
       ...ev,
       divisions: ev.divisions.map((div) => {
+        const divKey = normalizeDivisionKey(div.name)
         const match = liveDivisions.find(
-          (item) =>
-            String(item.name || '').toLowerCase().trim() ===
-            div.name.toLowerCase().trim()
+          (item) => normalizeDivisionKey(item.name) === divKey
         )
         if (!match) return div
 
